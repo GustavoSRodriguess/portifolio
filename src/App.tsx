@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useMemo, useState } from 'react'
 import { Icon } from './Icon'
 import { experience, projects, stackGroups, type Locale, ui } from './content'
