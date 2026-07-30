@@ -10,15 +10,19 @@ import type { ReactNode } from 'react'
 
 const description =
   'Portfólio de Gustavo S. Rodrigues — Engenheiro de Software focado em back-end, segurança e sistemas full-stack.'
+const siteUrl = new URL('https://gustavo-rodrigues-portfolio.batatagames913.chatgpt.site')
 
 export const metadata = {
+  metadataBase: siteUrl,
   title: 'Gustavo S. Rodrigues — Software Engineer',
   description,
   authors: [{ name: 'Gustavo S. Rodrigues' }],
+  alternates: { canonical: '/' },
   robots: { index: true, follow: true },
   icons: { icon: '/favicon.svg' },
   openGraph: {
     type: 'website',
+    url: '/',
     locale: 'pt_BR',
     title: 'Gustavo S. Rodrigues — Software Engineer',
     description:
@@ -40,7 +44,8 @@ const structuredData = {
   name: 'Gustavo S. Rodrigues',
   jobTitle: 'Software Engineer',
   email: 'mailto:gs.rodrigueess@gmail.com',
-  image: '/avatar.png',
+  url: siteUrl.toString(),
+  image: new URL('/avatar.png', siteUrl).toString(),
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Joinville',
