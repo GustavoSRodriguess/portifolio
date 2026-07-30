@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c6ff4a" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#4be4de" stop-opacity=".06"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#d8e0dd" stroke-opacity=".06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0b0f10"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="1050" cy="80" r="410" fill="url(#glow)"/>
+  <rect x="72" y="68" width="1056" height="494" rx="24" fill="#111718" stroke="#d8e0dd" stroke-opacity=".14"/>
+  <circle cx="106" cy="105" r="7" fill="#c6ff4a"/>
+  <text x="127" y="114" fill="#97a4a0" font-family="monospace" font-size="24">PORTFOLIO / 2026</text>
+  <text x="96" y="274" fill="#f4f7f5" font-family="Arial, sans-serif" font-size="74" font-weight="800">GUSTAVO S.</text>
+  <text x="96" y="358" fill="#f4f7f5" font-family="Arial, sans-serif" font-size="74" font-weight="800">RODRIGUES</text>
+  <text x="98" y="426" fill="#c6ff4a" font-family="monospace" font-size="28">SOFTWARE ENGINEER</text>
+  <text x="98" y="482" fill="#97a4a0" font-family="Arial, sans-serif" font-size="25">Back-end • Security • Full-stack systems</text>
+  <path d="M1020 194v230M905 309h230" stroke="#4be4de" stroke-width="2" stroke-opacity=".45"/>
+  <circle cx="1020" cy="309" r="92" fill="none" stroke="#c6ff4a" stroke-width="2"/>
+  <circle cx="1020" cy="309" r="36" fill="#c6ff4a" fill-opacity=".12" stroke="#c6ff4a" stroke-width="2"/>
+</svg>
