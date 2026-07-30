@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useMemo, useState } from 'react'
 import { Icon } from './Icon'
 import { experience, projects, stackGroups, type Locale, ui } from './content'
@@ -7,18 +9,20 @@ const GITHUB = 'https://github.com/GustavoSRodriguess'
 const LINKEDIN = 'https://www.linkedin.com/in/gustavo-schneider-rodrigues/'
 const LANGUAGE_KEY = 'portfolio-language'
 
-function getInitialLocale(): Locale {
-  const saved = window.localStorage.getItem(LANGUAGE_KEY)
-  return saved === 'en' || saved === 'pt' ? saved : 'pt'
-}
-
 function App() {
-  const [locale, setLocale] = useState<Locale>(getInitialLocale)
+  const [locale, setLocale] = useState<Locale>('pt')
   const [copied, setCopied] = useState(false)
   const copy = ui[locale]
   const nextLocale = locale === 'pt' ? 'en' : 'pt'
 
   const date = useMemo(() => new Date().getFullYear(), [])
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(LANGUAGE_KEY)
+    if (saved === 'en' || saved === 'pt') {
+      setLocale(saved)
+    }
+  }, [])
 
   useEffect(() => {
     window.localStorage.setItem(LANGUAGE_KEY, locale)

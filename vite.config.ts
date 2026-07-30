@@ -1,13 +1,6 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import vinext from 'vinext'
 
 export default defineConfig({
-  plugins: [react()],
-  build: {
-    target: 'es2022',
-    cssMinify: 'lightningcss',
-  },
-  server: {
-    host: true
-  }
+  plugins: [vinext()],
 })
