@@ -6,6 +6,7 @@ const EMAIL = 'gs.rodrigueess@gmail.com'
 const GITHUB = 'https://github.com/GustavoSRodriguess'
 const LINKEDIN = 'https://www.linkedin.com/in/gustavo-schneider-rodrigues/'
 const LANGUAGE_KEY = 'portfolio-language'
+const BASE_URL = import.meta.env.BASE_URL
 
 function App() {
   const [locale, setLocale] = useState<Locale>('pt')
@@ -120,7 +121,7 @@ function App() {
             </button>
             <a
               className="cv-link"
-              href="/CV_Gustavo_Fullstack.pdf"
+              href={`${BASE_URL}CV_Gustavo_Fullstack.pdf`}
               download
               aria-label={copy.cvLabel}
             >
@@ -172,7 +173,7 @@ function App() {
                 <div className="profile-row">
                   <div className="avatar-wrap">
                     <img
-                      src="/avatar.png"
+                      src={`${BASE_URL}avatar.png`}
                       width="160"
                       height="160"
                       alt={locale === 'pt' ? 'Foto de perfil de Gustavo Rodrigues' : 'Portrait of Gustavo Rodrigues'}
