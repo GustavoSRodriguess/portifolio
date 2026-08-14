@@ -24,6 +24,17 @@ function App() {
   }, [])
 
   useEffect(() => {
+    const targetId = decodeURIComponent(window.location.hash.slice(1))
+    if (!targetId) return
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView()
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+
+  useEffect(() => {
     window.localStorage.setItem(LANGUAGE_KEY, locale)
     document.documentElement.lang = locale === 'pt' ? 'pt-BR' : 'en'
     document.title =
@@ -241,7 +252,8 @@ function App() {
             <div className="project-grid">
               {projects.map((project, index) => (
                 <article
-                  className={`project-card ${project.featured ? 'project-featured' : ''}`}
+                  className={`project-card ${project.featured ? 'project-featured' : ''} ${project.image ? 'project-with-media' : ''}`}
+                  id={`project-${project.id}`}
                   key={project.id}
                   data-reveal
                 >
@@ -250,6 +262,21 @@ function App() {
                     <span className="project-eyebrow">{project.eyebrow[locale]}</span>
                   </div>
                   <h3>{project.name}</h3>
+                  {project.image ? (
+                    <figure className="project-media">
+                      <div className="project-media-frame">
+                        <img
+                          src={`${BASE_URL}${project.image.src}`}
+                          alt={project.image.alt[locale]}
+                          width="1600"
+                          height="1000"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <figcaption>{project.image.caption[locale]}</figcaption>
+                    </figure>
+                  ) : null}
                   <div className="project-story">
                     <div>
                       <span>{copy.problem}</span>
@@ -275,12 +302,6 @@ function App() {
                       {copy.source}
                       <Icon name="external" />
                     </a>
-                    {project.live ? (
-                      <a href={project.live} target="_blank" rel="noreferrer">
-                        {copy.live}
-                        <Icon name="external" />
-                      </a>
-                    ) : null}
                   </div>
                 </article>
               ))}

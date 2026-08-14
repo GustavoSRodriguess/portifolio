@@ -13,6 +13,11 @@ export type Project = {
   github: string
   live?: string
   featured?: boolean
+  image?: {
+    src: string
+    alt: LocalizedText
+    caption: LocalizedText
+  }
 }
 
 export type Experience = {
@@ -30,6 +35,37 @@ export type StackGroup = {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'albion-profit',
+    name: 'Albion Profit',
+    eyebrow: { pt: 'Inteligência de mercado · Self-hosted', en: 'Market intelligence · Self-hosted' },
+    problem: {
+      pt: 'Preços isolados não revelam se uma oportunidade no Albion continua lucrativa após taxas, retorno de recursos, transporte, liquidez e dados desatualizados.',
+      en: 'Isolated prices do not show whether an Albion opportunity remains profitable after fees, resource returns, transport, liquidity, and stale data.',
+    },
+    solution: {
+      pt: 'Uma plataforma que transforma observações públicas do mercado em análises de craft, refino, transporte, arbitragem e volume negociado entre cidades.',
+      en: 'A platform that turns public market observations into crafting, refining, transport, arbitrage, and cross-city trading-volume analysis.',
+    },
+    contribution: {
+      pt: 'Projetei coletores e API em Go, pipeline com PostgreSQL, Redis e NATS e uma interface React com cálculos explicáveis, fallback e indicadores de qualidade dos dados.',
+      en: 'I designed Go collectors and APIs, a PostgreSQL, Redis, and NATS pipeline, and a React interface with explainable calculations, fallbacks, and data-quality indicators.',
+    },
+    stack: ['Go', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'NATS', 'Docker'],
+    github: 'https://github.com/GustavoSRodriguess/albion-profit',
+    featured: true,
+    image: {
+      src: 'albion-profit-market-activity.png',
+      alt: {
+        pt: 'Tela do Albion Profit com ranking de itens por volume negociado, valor de mercado e cobertura dos dados',
+        en: 'Albion Profit screen ranking items by traded volume, market value, and data coverage',
+      },
+      caption: {
+        pt: 'EVIDÊNCIA / Ranking de atividade calculado sobre dados reais coletados',
+        en: 'EVIDENCE / Activity ranking calculated from real collected data',
+      },
+    },
+  },
   {
     id: 'vibecheck',
     name: 'Vibecheck',
