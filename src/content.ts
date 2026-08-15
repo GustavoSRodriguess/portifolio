@@ -10,7 +10,7 @@ export type Project = {
   solution: LocalizedText
   contribution: LocalizedText
   stack: string[]
-  github: string
+  github?: string
   live?: string
   featured?: boolean
   image?: {
@@ -63,6 +63,37 @@ export const projects: Project[] = [
       caption: {
         pt: 'EVIDÊNCIA / Ranking de atividade calculado sobre dados reais coletados',
         en: 'EVIDENCE / Activity ranking calculated from real collected data',
+      },
+    },
+  },
+  {
+    id: 'flowsentry',
+    name: 'FlowSentry',
+    eyebrow: { pt: 'Segurança de APIs · Self-hosted', en: 'API security · Self-hosted' },
+    problem: {
+      pt: 'Rate limits simples não reconhecem credential stuffing distribuído, scraping com rotação de identidade nem abuso de fluxos sensíveis como reserva de estoque e checkout.',
+      en: 'Simple rate limits miss distributed credential stuffing, identity-rotating scraping, and abuse of sensitive flows such as stock holds and checkout.',
+    },
+    solution: {
+      pt: 'Um reverse proxy em Go que cruza sinais comportamentais nomeados, calcula decisões explicáveis e começa em shadow mode antes de aplicar throttle, tarpit ou block.',
+      en: 'A Go reverse proxy that combines named behavioral signals, produces explainable decisions, and starts in shadow mode before enforcing throttle, tarpit, or block.',
+    },
+    contribution: {
+      pt: 'Projetei políticas YAML versionadas, janelas atômicas no Redis, identidades com HMAC, agentes Ed25519 com anti-replay RFC 9421, persistência PostgreSQL em lote, telemetria e um laboratório defensivo reproduzível.',
+      en: 'I designed versioned YAML policies, atomic Redis windows, HMAC identities, RFC 9421 Ed25519 agents with replay protection, batched PostgreSQL persistence, telemetry, and a reproducible defensive lab.',
+    },
+    stack: ['Go', 'React', 'TypeScript', 'Redis', 'PostgreSQL', 'OpenTelemetry', 'Docker'],
+    github: 'https://github.com/GustavoSRodriguess/flowsentry',
+    featured: true,
+    image: {
+      src: 'flowsentry-dashboard.png',
+      alt: {
+        pt: 'Dashboard do FlowSentry mostrando score de risco, saúde das dependências e recomendações explicáveis em shadow mode',
+        en: 'FlowSentry dashboard showing risk scores, dependency health, and explainable recommendations in shadow mode',
+      },
+      caption: {
+        pt: 'EVIDÊNCIA / 454 decisões correlacionadas, 95,8% de detecção sintética e sinais auditáveis',
+        en: 'EVIDENCE / 454 correlated decisions, 95.8% synthetic detection, and auditable signals',
       },
     },
   },
@@ -144,26 +175,6 @@ export const projects: Project[] = [
     },
     stack: ['JavaScript', 'Node.js', 'Docker', 'Observability'],
     github: 'https://github.com/GustavoSRodriguess/log-viewer-v2',
-  },
-  {
-    id: 'diario',
-    name: 'Diário de Classe 2.0',
-    eyebrow: { pt: 'Produto web', en: 'Web product' },
-    problem: {
-      pt: 'Professores precisam registrar presença, notas e acompanhar turmas sem depender de processos manuais.',
-      en: 'Teachers need to track attendance, grades, and classes without relying on manual processes.',
-    },
-    solution: {
-      pt: 'Uma aplicação responsiva com gestão de turmas, múltiplos professores e relatórios acadêmicos.',
-      en: 'A responsive application for class management, multiple teachers, and academic reporting.',
-    },
-    contribution: {
-      pt: 'Desenvolvi os fluxos do produto, a API em Go e a integração de autenticação e dados com Supabase.',
-      en: 'I developed the product flows, Go API, and authentication and data integration with Supabase.',
-    },
-    stack: ['React', 'Go', 'Supabase', 'Tailwind CSS'],
-    github: 'https://github.com/GustavoSRodriguess/diarioDeClasse2.0',
-    live: 'https://diario-de-classe-two.vercel.app/login',
   },
 ]
 

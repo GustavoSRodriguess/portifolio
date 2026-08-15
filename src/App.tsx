@@ -296,13 +296,15 @@ function App() {
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                  <div className="project-links">
-                    <a href={project.github} target="_blank" rel="noreferrer">
-                      <Icon name="github" />
-                      {copy.source}
-                      <Icon name="external" />
-                    </a>
-                  </div>
+                  {project.github ? (
+                    <div className="project-links">
+                      <a href={project.github} target="_blank" rel="noreferrer">
+                        <Icon name="github" />
+                        {copy.source}
+                        <Icon name="external" />
+                      </a>
+                    </div>
+                  ) : null}
                 </article>
               ))}
             </div>
